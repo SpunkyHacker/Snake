@@ -1,7 +1,7 @@
 // import React from 'react'
 import './Board.css'
 
-function Board({gridSize, snake, food,timer, points,reset}:{gridSize:number, snake:{x:number,y:number}[],food:{x:number,y:number}, points:number,timer:number,reset: ()=>void}) {
+function Board({gridSize, snake, food,timer, points,reset,setisAuto,isAuto}:{gridSize:number, snake:{x:number,y:number}[],food:{x:number,y:number}, points:number,timer:number,reset: ()=>void,setisAuto:React.Dispatch<React.SetStateAction<boolean>>,isAuto:boolean}) {
 
   return (
     <>
@@ -11,6 +11,11 @@ function Board({gridSize, snake, food,timer, points,reset}:{gridSize:number, sna
           <button className="stats" onClick={() =>{
             reset()
           }}>Reset</button>
+          <button className="stas"
+          onClick={()=>{setisAuto(value => !value )}}
+          style={{backgroundColor: isAuto?"green":"red"}}>
+            AutoPlay
+          </button>
           <span className='stats'>Timer: {timer}</span>
         </div>
         <div className='board'>
